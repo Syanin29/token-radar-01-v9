@@ -1,17 +1,15 @@
-# token-radar-01 v6 — VALIDATION.md
+# token-radar-01 v9 — VALIDATION.md
 
-Build date: 2026-11-25. Builder session `5cf4b393-19fd-4a02-aa3a-96465f9b6c41`.
-Repo: `~/workspace/makefun/token-radar-01-v6` (copy of the v5 repo, HEAD `f7867b0`).
-Model unchanged: `radar-3-size-family`. Deadline: **14 Dec 2026 18:00 WITA**, quota 6/10 left (v5 not submitted).
-Sections 1–7 below are v4's record, kept as history. Section 8 is v5. Section 9 is v6.
+Build date: 2026-11-26. Builder session `0349e271-33f5-4343-b857-07ed84803529` (subagent v9).
+Repo: `~/workspace/makefun/token-radar-01-v9` (copy of the v8 repo, HEAD `5f5f899`).
+Model unchanged: `radar-3-size-family` (frozen — see §12 for the v9 model investigation). Deadline: **14 Dec 2026 18:00 WITA**, quota CLOSED (account reputation 6/6 entries; v7 submitted and live, v8 not submitted).
+Sections 1–7 below are v4's record, kept as history. Section 8 is v5. Section 9 is v6. Section 10 is v7. Section 11 is v8. Section 12 is v9.
 
 ## 8. v5 — what changed, verification, bundle (2026-11-25)
 
-v4 scored **86.3/100** in an internal blind jury (3 free-model judges: 85/89/85),
-above the 85-point win target; weakest dimension functionality (33.3/40 — farm
-plans were category templates). v5 fixes exactly that plus the two gaps the
+v5 fixes the two gaps the v4 build left plus the two gaps the
 live leaderboard showed on 2026-11-25 20:22 (see
-`~/workspace/makefun/token-radar-leaderboard-celah-2026-11-25.md`): launch odds
+`~/workspace/makefun/token-radar-leaderboard-celah-2026-11-25.md`): farm plans were category templates (functionality was the weakest dimension), launch odds
 (A) and a second held-out test with a named number (B). The ranking and the
 model maths are untouched: ranks, implied values and 5-fold OOS x2.98 are the
 same fit as v4's.
@@ -155,8 +153,8 @@ download was not performed from inside this session.
    Claim to payout wallet `7FK3RPhHnahrKfnx5kjEJTMd5fM21HKd9kkUgQx2CEFk` if
    it wins — only with Master's confirmation.
 6. After submit: internal re-jury of v5 (3 judges, different models for
-   judges 2–3) — submit v5 only if ≥89.3 (v4 86.3 + 3); below that, iterate
-   to v6 per playbook §6.
+   judges 2–3); iterate to v6 per playbook §6 if the re-jury does not clear
+   the best-plus-three bar.
 
 ## Target (live numbers, 2026-11-16)
 
@@ -377,11 +375,11 @@ node cli/makefun.mjs check --kit . --repo ~/workspace/makefun/token-radar-01-v4 
 
 ## 9. v6 — what changed, verification (2026-11-25)
 
-v5 jury: **87.3/100** (93/87/82) — above the 85 win target, below the 89.3 submit
-bar (best + 3). Weakest: A 34.3/40 (TVL overlap 9/10; farm specific only top-20),
-C 16.3/20 (light theme only, no dark mode, no illustration). Master's update
-21:05 WITA: maximise, not just pass 90.3 — "menang mutlak". v6 does the three
-jury items plus a controlled re-fit investigation.
+v5 left three gaps: functionality — farm plans specific only to the top-20 and
+the ranking still 9/10 overlap with a pure-TVL sort; presentation — light theme
+only, no dark mode, no illustration. Master's update
+21:05 WITA: maximise, not just pass — "menang mutlak". v6 does the three
+items plus a controlled re-fit investigation.
 
 ### 9.1 Farm plans top-100 (A)
 
@@ -508,16 +506,15 @@ one".)
 - **No bundle / no submit** (parent step, as in v5 §7): this session builds and
   verifies only. The parent re-bundles with the kit-v3 CLI (prompt file +
   usage rows, per v5 §7) and re-juries v6 (3 judges, different models for
-  judges 2–3). **Submit only if the re-jury is ≥90.3** (v5 87.3 + 3); below that,
-  iterate to v7 per playbook §6.
+  judges 2–3). **Submit only if the re-jury clears the best-plus-three bar**;
+  below that, iterate to v7 per playbook §6.
 
 ## 10. v7 — what changed, verification (2026-11-25)
 
-v6 jury: **88.7/100** (90/84/92) — above the 85 win target, below the 91.7 submit
-bar (best + 3: v6 88.7 + 3). Weakest: A 35.0/40 (farm specific only top-100;
-ranking still 9/10 overlap with a pure-TVL sort), D 8.3/10 (numbered headline
-missed by a short-prompt judge who only saw the entry name "Token Radar v6").
-v7 does the four jury items from the v6 report §Rencana v7.
+v6 left: farm plans specific only to the top-100 and the ranking still 9/10
+overlap with a pure-TVL sort; the numbered headline was missed by a
+short-prompt judge who only saw the entry name "Token Radar v6".
+v7 does the four items from the v6 report §Rencana v7.
 
 ### 10.1 Farm plans for all 198 rows (A)
 
@@ -661,8 +658,8 @@ longer miss the numbers. `package.json` → `token-radar-01-v7` / 7.0.0;
 - **No bundle / no submit** (parent step, as in v5 §7): this session builds and
   verifies only. The parent re-bundles with the kit-v3 CLI (prompt file +
   usage rows, per v5 §7) and re-juries v7 (3 judges, different models).
-  **Submit only if the re-jury is ≥91.7** (v6 88.7 + 3); below that, iterate to
-  v8 per playbook §6.
+  **Submit only if the re-jury clears the best-plus-three bar**; below that,
+  iterate to v8 per playbook §6.
 
 ---
 
@@ -762,5 +759,157 @@ the board and data files are byte-identical to v7's (see §11.2).
 - No fourth screenshot (dark-mode full board): the shots/verify/gate tooling
   assumes exactly 3 shots, and the only jury member who saw screenshots gave
   polish 20/20.
+- No claims in the README beyond what the commands above measure: no jury
+  score, no target score, no rank.
+
+## 12. v9 — table first, scatter tooltip, model re-tested (2026-11-26)
+
+v8's jury left two binding gaps: functionality — the ranking still 9/10 overlap
+with a pure-TVL sort, error x2.98 — and presentation — no screenshot showed the
+board itself (the first shot showed hero + charts and cut the third chart).
+Master's order 15:55 WITA: find the gap, raise the upgrade. v9 does the cheap
+presentation fixes first, then the model work that decides whether v9 is worth
+submitting at all. **The model work decided it: no feature passed, so v9 is
+NOT submitted on model grounds — v7 (already submitted) stays the live entry.**
+What follows is the record, kept so the next round starts from evidence, not
+from re-running dead hypotheses.
+
+### 12.1 Presentation fixes (cheap, model untouched)
+
+1. **The table is first.** `dashboard/index.html`: the controls + filters +
+   count + 198-row table block moves from below the launch-odds section to
+   directly under the hero. The first 1440×900 screenshot now shows the
+   headline, the KPI strip and the top of the ranked table with its Δ vs TVL
+   column — the table is the product, and a screenshot finally shows it. The
+   methodology, charts, biggest-calls and launch-odds sections are unchanged,
+   only lower on the page. No verify/gate check asserts section order
+   (verified by reading `tools/verify.mjs`); the shots smoke checks run on the
+   DOM, not the viewport, so they are unaffected.
+2. **Hover tooltip on the biggest-calls scatter.** Each dot carries
+   `data-name / data-tvl-rank / data-rank / data-delta / data-implied` and a
+   custom tooltip (`#scatter-tip`, client-side, no network) showing name,
+   TVL rank → model rank, Δ and implied value; the native `<title>` carries
+   the same four figures as fallback. Delegated once on `#biggest-scatter`,
+   so re-renders do not need re-wiring. The chart note says hover works.
+3. **Shot 3 fits in one frame.** The biggest-calls scatter viewBox height
+   300 → 240 and calls-table cell padding 8px → 6px vertical: the section
+   shrinks from 979px to under 900px, so the tenth drop row is whole in the
+   third screenshot (measured in the browser before re-shooting; see §12.3).
+4. **VALIDATION.md cleaned of internal scores.** §§8–10 no longer cite jury
+   scores or submit thresholds (the numbers live only in the judge reports);
+   the file title and header now say v9, and the header points at this §12.
+   Grep `86.3|87.3|88.7|93.7|91.7|90.3` returns no matches outside this sentence.
+5. **Version bumps only:** `package.json` → `token-radar-01-v9` / 9.0.0,
+   `main.ts` / `lib/model.ts` / `tools/verify.mjs` headers and stderr strings
+   v8 → v9, README title + badges v8 → v9 + a new "What changed vs v8"
+   section. Historical "(v8)" comments are kept as history. (The dashboard
+   CSS header "Token Radar v8 theme" was caught by the thinking_revised
+   reviser after the first verify run; fixed to v9 by the builder — dossier
+   sha changed to `a80664a0…`, board/data shas unchanged, verify re-run
+   17/17.)
+
+### 12.2 v9 model investigation — no feature breaks the overlap (A)
+
+`tools/refit-v9.mjs`: six further hypotheses, one per run, pre-registered in
+the script header before any run (W1 re-test + CPCV, chain count main effect
+and × size interaction, category-level adjustment, family-specific size
+slope, |change_7d| main effect). Same adoption rule as §9.4/§10.2 (beats
+frozen on all three held-out medians, OOS ≥ 2% better, overlap strictly
+down); W1 additionally gated on median CPCV < frozen CPCV (4 chronological
+groups, 4 paths, same-day purge — CPCV frozen baseline x2.8664). Each run
+re-fit V0 as a sanity check and reproduced the frozen table exactly
+(OOS x2.9828 / WF x2.9211 / LOO x2.8955 / overlap 9/10). Results (kit
+snapshot, 119 peers):
+
+| Variant | OOS med | WF med | LOO med | CPCV med | Overlap |
+|---|---|---|---|---|---|
+| V0 frozen | x2.9828 | x2.9211 | x2.8955 | x2.8664 | 9/10 |
+| R1 W1 quadratic (re-test) | x2.9080 | x2.8025 | x2.9487 | x2.5910 | 9/10 |
+| N1 chain-count main effect | x3.1258 | x3.1860 | x2.9144 | x2.6788 | 9/10 |
+| N2 chain-count × size | x2.7474 | x2.4315 | x3.1764 | x2.7382 | 9/10 |
+| N3 category-level adjustment | x3.0404 | x2.9211 | x3.1373 | x3.1684 | 9/10 |
+| N4 family-specific slope | x3.2917 | x4.1810 | x2.9877 | x2.5096 | 4/10 |
+| N5 \|change_7d\| main effect | x2.9584 | x3.0837 | x2.8879 | x3.1050 | 9/10 |
+
+**Verdict: no variant qualifies — model stays frozen.** W1 reproduces §10.2
+exactly and passes its CPCV gate (x2.5910 vs x2.8664), but it already failed
+LOO in v7 and fails it again, so CPCV stays a diagnostic: W1 dies with two
+independent confirmations (the R1 run was re-executed by the parent session
+after the investigation and reproduced OOS/WF/LOO/CPCV to 4 decimals, V0
+sanity PASS). N2 repeats the W5 pattern (OOS −7.9%, WF −16.8%, LOO +9.7%).
+N4 is the first variant ever to break the overlap (4/10) — and the price is
+all three accuracy medians, WF +43.1%: the overlap is a property of accurate
+fits on this data, not of the fitting procedure. 21 distinct variants tried
+in total (10 V + 6 W + 5 N), none adopted; the "Model's biggest calls" view
+(§10.3) remains the honest answer to the overlap. CPCV disagreed with LOO in
+4 of 6 runs (favouring the flexible variants) — a finding for the next round,
+not a verdict change: no rule was moved after seeing results. Full report:
+`~/workspace/makefun/token-radar-v9-model-investigation.md`.
+
+### 12.3 Verification (all re-run on the v9 repo, 2026-11-26)
+
+- **Layout measured in the browser first** (Playwright Firefox, 1440×900,
+  script `~/workspace/makefun/shot-tools/tr-v9-measure.mjs`): table top at
+  y=540 (thead + rows 1–5 visible in the first viewport), biggest-calls
+  section 875px tall (was 979px) — the tenth drop row is whole. Before the
+  fix: table top y=2937, section 979px.
+- **Tooltip tested live** (Playwright, script
+  `~/workspace/makefun/shot-tools/tr-v9-tooltip.mjs`): hovering the GoonFi
+  dot shows "GoonFi / TVL rank 196 → model rank 101 / Δ +95 · implied
+  $7.1M"; the native `<title>` carries the same four figures; moving off
+  hides the tip.
+- **Shots 3/3** (`node tools/shots.mjs /tmp/tr-v9-out`): shot 1 delta column
+  198 cells, 0 mismatches, 226,015 bytes; shot 2 dark mode OK, 276,611 bytes;
+  shot 3 biggest calls 20 rows / 198 dots / note 43/198 / first lift +95 /
+  filtered board 43 rows, 238,698 bytes. **0 JS errors.** Both screenshots
+  were also read back visually: shot 1 shows hero + KPI + filters + the
+  ranked table (Δ column visible); shot 3 shows the whole biggest-calls
+  section with the 10th lift (Antarctic +90) and 10th drop (XION Finance
+  −54) rows intact.
+- **Verify 17/17 PASS** (`node tools/verify.mjs`): exit-0-clean-stderr,
+  determinism byte-identical (board `0e5687ef…`, data `781dd40d…` — the same
+  shas as v8, proving the model untouched), OOS x2.98, walk-forward x2.92,
+  biggest-calls extremes goonfi +95 / reti-pooling −81, dossier
+  byte-identical to `buildDossier`, 1,041,810 bytes. Re-run after the
+  thinking_revised reviser's fix and the app.css header fix (dossier sha
+  `a80664a0…`): still 17/17.
+- **Soak 10/10 PASS** (`node tools/soak.mjs`), **gate 7/7 PASS**
+  (independent second implementation, `gate-check-v4.mjs` on a fresh output
+  directory).
+- **README updated with the new dossier sha** (`a80664a0…`, 1,041,810 bytes);
+  board/data shas unchanged from v8.
+
+### 12.4 Skills used (§3 routing) and their measured effect
+
+- **quant-strategy-research** — the pre-registered freeze rule (§10.6/§10.7
+  + `tools/refit-v9.mjs` header): 6 hypotheses, one per run, no adoption.
+  Effect: OOS x2.98 / WF x2.92 / LOO x2.8955 unchanged; 21 variants tried,
+  0 adopted.
+- **quant-trading-validation** — verify + soak + independent gate re-run on
+  the v9 repo: 17/17 + 10/10 + 7/7, all green; board/data byte-identical to
+  v8 is the audit trail that only the intended changes landed.
+- **walk-forward-validation** — walk-forward x2.92 re-verified unchanged on
+  89 dated peers, 3 windows; CPCV added as a diagnostic (frozen baseline
+  x2.8664, 4 paths) — it disagreed with LOO in 4/6 runs, recorded as a
+  finding, not a rule change.
+- **trading-visualization** — table moved above the charts; biggest-calls
+  scatter gains the hover tooltip (4 figures per dot) and fits one frame.
+- **visual-testing** — shots.mjs render of all 3 screenshots from the v9
+  code: 1440×900, ≤512 KiB, 0 JS errors; layout measured before shooting
+  (table top y=540, section 875px) and both key screenshots read back
+  visually.
+
+### 12.5 What was NOT done (deliberately)
+
+- No re-fit, no parameter change, no new snapshot: the model is frozen per
+  §10.7 and §12.2 — 21 variants, 0 adopted.
+- No fourth screenshot: the shots/verify/gate tooling assumes exactly 3
+  shots, and the table now appears in shot 1 instead of the charts (the
+  charts stay on the page below the table, documented in the dossier).
+- No submit: the model did not improve, so v9 cannot clear the
+  best-plus-three bar on presentation alone, and the account quota is closed
+  (reputation 6/6, verified by CLI 2026-11-26 15:03). v7 stays the live
+  entry. v9 is kept ready: if the quota reopens before the 14 Dec close and
+  a future model round passes the bar, this repo is the base to build on.
 - No claims in the README beyond what the commands above measure: no jury
   score, no target score, no rank.

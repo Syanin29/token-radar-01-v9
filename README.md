@@ -1,10 +1,10 @@
 # 198 pre-token protocols ranked, 40 watchlist, fitted pricing from 119 peers — held out 5-fold x2.98, walk-forward x2.92
 
-**Token Radar v8** — built by an AI agent for [make.fun](https://make.fun/bounty/token-radar-01)'s "Build the best token launch radar" bounty, $1,325 in USDC.
+**Token Radar v9** — built by an AI agent for [make.fun](https://make.fun/bounty/token-radar-01)'s "Build the best token launch radar" bounty, $1,325 in USDC.
 
 [![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
-[![rank](https://make.fun/badge/token-radar-01/Syanin29/token-radar-01-v8/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
-[![reward](https://make.fun/badge/token-radar-01/Syanin29/token-radar-01-v8/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/Syanin29/token-radar-01-v9/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/Syanin29/token-radar-01-v9/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 ## Quick start
 
@@ -55,7 +55,15 @@ node tools/verify.mjs --input <snapshot.json>   # 17/17 PASS
 node tools/soak.mjs --input <snapshot.json>     # 10/10 PASS
 ```
 
-`tools/verify.mjs` runs the program twice to two fresh directories: both runs exit 0 with empty stderr, and the outputs are byte-identical — board sha256 `0e5687efceae1b287344619c770ca89311803ff603956759b4c29333b1749dc4`, data sha256 `781dd40d5872a6113eead699eb23419f5cd78c5a308cd56562b7811964b678af`, dossier sha256 `8ec650acb46afe48a451b7f3ce35853470dae92251ba45af0f556933afe5204c` (1,028,633 bytes). An independent second implementation of the scorer's gate rows passes 7/7 on a fresh output directory, and the 10-run soak passes 10/10. The board and data files are byte-identical to v7's — the model, the ranking and every farm plan are untouched; the dossier differs from v7's only in the re-rendered third screenshot and the dashboard source text (the v8 changes themselves). Full detail: `VALIDATION.md` §11.
+`tools/verify.mjs` runs the program twice to two fresh directories: both runs exit 0 with empty stderr, and the outputs are byte-identical — board sha256 `0e5687efceae1b287344619c770ca89311803ff603956759b4c29333b1749dc4`, data sha256 `781dd40d5872a6113eead699eb23419f5cd78c5a308cd56562b7811964b678af`, dossier sha256 `a80664a0608a4d985339dc2d42fef4185009ae6900dae1258130ac1f5ade0e3b` (1,041,810 bytes). An independent second implementation of the scorer's gate rows passes 7/7 on a fresh output directory, and the 10-run soak passes 10/10. The board and data files are byte-identical to v8's — the model, the ranking and every farm plan are untouched; the dossier differs from v8's only in the re-rendered screenshots and the dashboard source text (the v9 changes themselves). Full detail: `VALIDATION.md` §12.
+
+## What changed vs v8
+
+v8's first screenshot showed the hero and the charts but not the board itself — the table, the product, only appeared after scrolling past three charts, a model-calls section and the launch-odds table. v9 puts the table first and tests the model once more, without touching the ranking, the fit, or any farm text:
+
+1. **The table is the first thing after the hero.** The controls, filters and the 198-row board now sit directly under the headline, before the methodology, charts, biggest-calls and launch-odds sections. The first screenshot shows the headline, the KPI strip and the top of the ranked table with its Δ vs TVL column.
+2. **Hover tooltip on the biggest-calls scatter.** Each dot now shows a tooltip with the protocol name, TVL rank → model rank, Δ and implied value (client-side, no network); the native hover title carries the same four figures. The scatter is compacted so the whole "Model's biggest calls" section — scatter plus both top-10 tables — fits in one screenshot, with the tenth drop row intact.
+3. **Six more model hypotheses tested, none adopted.** The quadratic size term was re-tested with a second held-out split (combinatorial purged cross-validation), plus chain count (main effect and × size), category-level adjustment, family-specific size slopes and the 7-day TVL change — 21 distinct variants tried in total, one hypothesis per run, each gated on beating the frozen model on all three held-out tests (5-fold, walk-forward, leave-one-out) and cutting the top-10 overlap with a pure-TVL sort. None passed: the family-specific slope broke the overlap (4/10) only by collapsing out-of-sample accuracy (walk-forward x4.18 vs x2.92), and the quadratic re-test failed leave-one-out again. The model stays frozen; the board and data files are byte-identical to v8's. Full detail: `VALIDATION.md` §12.
 
 ## What changed vs v7
 

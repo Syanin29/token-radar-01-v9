@@ -1,4 +1,4 @@
-// tools/verify.mjs — headless playtest for Token Radar v8 (Node 22, stdlib only).
+// tools/verify.mjs — headless playtest for Token Radar v9 (Node 22, stdlib only).
 //
 // Usage:
 //   node tools/verify.mjs --input <snapshot.json> [--work <tmp-dir>]

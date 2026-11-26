@@ -1,4 +1,4 @@
-// Token Radar v8 — model "radar-3-size-family" (Node 22, standard library only).
+// Token Radar v9 — model "radar-3-size-family" (Node 22, standard library only).
 //
 // What this model does, in one paragraph: it ranks pre-token protocols by an implied
 // value fitted from the traded protocols in the same snapshot. The fitted value of a

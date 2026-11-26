@@ -1,4 +1,4 @@
-/* Token Radar v8 theme. Cool paper, deep green ink, one teal accent, one gold
+/* Token Radar v9 theme. Cool paper, deep green ink, one teal accent, one gold
    for the watchlist badge, red and green only for the 7-day change and the
    Δ vs TVL column. One spacing scale, two radii, two type families. v6 adds a
    full dark theme (every surface, including charts, drawer and badges — the
@@ -282,7 +282,12 @@ td.delta { font-weight: 650; }
 .calls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g4); margin-top: var(--g3); }
 .calls-grid h4 { margin: 0 0 var(--g2); font-size: 15px; letter-spacing: -0.01em; }
 .calls-table { width: 100%; border-collapse: collapse; }
-.calls-table th, .calls-table td { padding: var(--g2) var(--g3); border-bottom: 1px solid var(--row-line); text-align: left; }
+/* (d) v9 — hover tooltip on the biggest-calls scatter. The container is the
+   positioning context; the tip follows the cursor and never captures it
+   (pointer-events: none), so hovering stays on the dots underneath. */
+#biggest-scatter { position: relative; }
+.scatter-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 16px var(--card-shadow); max-width: 230px; }
+.calls-table th, .calls-table td { padding: 6px var(--g3); border-bottom: 1px solid var(--row-line); text-align: left; }
 .calls-table thead th { font-size: 13px; color: var(--soft); }
 .calls-table th.num, .calls-table td.num { text-align: right; font-family: var(--f-num); }
 .calls-table td.delta { font-weight: 650; }

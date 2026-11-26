@@ -1,4 +1,4 @@
-// Token Radar v8 — entrypoint (Node 22, standard library only).
+// Token Radar v9 — entrypoint (Node 22, standard library only).
 //
 // Run it outside the grader with:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json|directory>
@@ -273,10 +273,10 @@ function repairOutput(dir: string, reason: string): void {
     writeFileSync(join(dir, 'dossier.json'), buildDossier(dir, { text_max_bytes: DOSSIER_TEXT_CAP }));
   } catch (err) {
     process.stderr.write(
-      `token radar v8: dossier could not be rebuilt after fallback (${err instanceof Error ? err.message : String(err)})\n`,
+      `token radar v9: dossier could not be rebuilt after fallback (${err instanceof Error ? err.message : String(err)})\n`,
     );
   }
-  process.stderr.write(`token radar v8: fallback output written (${reason})\n`);
+  process.stderr.write(`token radar v9: fallback output written (${reason})\n`);
 }
 
 // ---------------------------------------------------------------- pipeline
@@ -300,7 +300,7 @@ function run(): void {
   if (!existsSync(snapshotPath)) {
     repairOutput(outDir, `no snapshot at ${snapshotPath}`);
     process.stdout.write(
-      `token radar v8: no snapshot at ${snapshotPath}; fallback board written\n`,
+      `token radar v9: no snapshot at ${snapshotPath}; fallback board written\n`,
     );
     return;
   }
@@ -308,7 +308,7 @@ function run(): void {
   for (const w of warnings) process.stderr.write(`${w}\n`);
   const result = buildBoard(snapshot);
   const problem = boardCheck(result.rows, snapshot);
-  if (problem !== null) process.stderr.write(`token radar v8 board warning: ${problem}\n`);
+  if (problem !== null) process.stderr.write(`token radar v9 board warning: ${problem}\n`);
 
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'board.json'), `${JSON.stringify({ rows: result.rows })}\n`);
@@ -318,13 +318,13 @@ function run(): void {
   const shotFiles = copyPlainDir(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'));
   if (pageFiles.length < 3) {
     process.stderr.write(
-      `token radar v8: dashboard/ holds ${pageFiles.length} files, using the minimal fallback dashboard\n`,
+      `token radar v9: dashboard/ holds ${pageFiles.length} files, using the minimal fallback dashboard\n`,
     );
     writeFallbackDashboard(join(outDir, 'dashboard'));
   }
   if (shotFiles.length < 3 || shotFiles.some((n) => !SHOT_NAME.test(n))) {
     process.stderr.write(
-      `token radar v8: screenshots/ holds ${shotFiles.length} usable images, using placeholder screenshots\n`,
+      `token radar v9: screenshots/ holds ${shotFiles.length} usable images, using placeholder screenshots\n`,
     );
     writeFallbackScreenshots(join(outDir, 'screenshots'));
   }
@@ -337,9 +337,9 @@ function run(): void {
 
   const report = result.report;
   process.stdout.write(
-    `token radar v8: ${report.protocols_total} protocols in, ${report.rows} rows out (${report.early_rows} early, ${report.watchlist_size} watchlist)\n` +
-      `token radar v8: ${report.peers_used} traded peers fitted, ${report.peers_dropped.length} outliers dropped, out-of-sample error factor x${report.oos_median_factor.toFixed(2)}\n` +
-      `token radar v8: wrote ${join(outDir, 'board.json')}, ${join(outDir, 'data.js')}, ${join(outDir, 'dashboard')} (${pageFiles.length} files), ${join(outDir, 'screenshots')} (${shotFiles.length} images), ${join(outDir, 'dossier.json')}\n`,
+    `token radar v9: ${report.protocols_total} protocols in, ${report.rows} rows out (${report.early_rows} early, ${report.watchlist_size} watchlist)\n` +
+      `token radar v9: ${report.peers_used} traded peers fitted, ${report.peers_dropped.length} outliers dropped, out-of-sample error factor x${report.oos_median_factor.toFixed(2)}\n` +
+      `token radar v9: wrote ${join(outDir, 'board.json')}, ${join(outDir, 'data.js')}, ${join(outDir, 'dashboard')} (${pageFiles.length} files), ${join(outDir, 'screenshots')} (${shotFiles.length} images), ${join(outDir, 'dossier.json')}\n`,
   );
 }
 

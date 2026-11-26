@@ -446,7 +446,7 @@
     };
     els.biggestTables.innerHTML = tableFor(lifts, 'Biggest lifts — the model prices these above their TVL') + tableFor(drops, 'Biggest drops — the model prices these below their TVL');
 
-    const W = 1140, H = 300, L = 56, R = 12, T = 16, B = 30;
+    const W = 1140, H = 240, L = 56, R = 12, T = 16, B = 30;
     const PW = W - L - R, PH = H - T - B;
     const dMin = Math.min(-10, Math.min(...rows.map((r) => r.tvl_delta)));
     const dMax = Math.max(10, Math.max(...rows.map((r) => r.tvl_delta)));
@@ -465,7 +465,8 @@
     for (const r of rows) {
       const up = r.tvl_delta > 0;
       const flat = r.tvl_delta === 0;
-      svg += `<circle cx="${sx(r.tvl_rank).toFixed(1)}" cy="${sy(r.tvl_delta).toFixed(1)}" r="3.5" style="fill:${flat ? 'var(--soft)' : up ? 'var(--up)' : 'var(--down)'}" opacity="0.85"><title>${esc(r.name)} — TVL rank ${r.tvl_rank}, model rank ${r.rank}, Δ ${r.tvl_delta > 0 ? '+' : ''}${r.tvl_delta}</title></circle>`;
+      const deltaTxt = `${r.tvl_delta > 0 ? '+' : ''}${r.tvl_delta}`;
+      svg += `<circle cx="${sx(r.tvl_rank).toFixed(1)}" cy="${sy(r.tvl_delta).toFixed(1)}" r="3.5" data-name="${esc(r.name)}" data-tvl-rank="${r.tvl_rank}" data-rank="${r.rank}" data-delta="${deltaTxt}" data-implied="${esc(fmtUsd(r.implied_value_usd))}" style="fill:${flat ? 'var(--soft)' : up ? 'var(--up)' : 'var(--down)'}" opacity="0.85"><title>${esc(r.name)} — TVL rank ${r.tvl_rank} → model rank ${r.rank}, Δ ${deltaTxt}, implied ${fmtUsd(r.implied_value_usd)}</title></circle>`;
     }
     // Label the 3 biggest lifts and the 2 biggest drops, so both ends of the
     // model's disagreement with a TVL sort are readable at a glance. (The 5
@@ -493,8 +494,41 @@
       svg += `<text x="${tx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="600" style="fill:var(--text)">${esc(text)}</text>`;
     });
     els.biggestScatter.innerHTML =
+      `<div class="scatter-tip" id="scatter-tip" hidden></div>` +
       `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">${svg}</svg>` +
-      `<p class="chart-note">Each dot is one protocol: horizontal position is its TVL-only rank, vertical position is its Δ. Green dots sit above the zero line (the model lifts them), red below it (the model drops them). The three biggest lifts and the two biggest drops are labelled.</p>`;
+      `<p class="chart-note">Each dot is one protocol: horizontal position is its TVL-only rank, vertical position is its Δ. Green dots sit above the zero line (the model lifts them), red below it (the model drops them). The three biggest lifts and the two biggest drops are labelled. Hover a dot to see its name, TVL rank → model rank, Δ and implied value.</p>`;
+  }
+
+  // (d) v9 — hover tooltip on the biggest-calls scatter: a custom tooltip
+  // (the native <title> on each dot stays as fallback) showing name,
+  // TVL rank → model rank, Δ and implied value. Delegated once on the
+  // scatter container, so re-renders (renderBiggest replaces innerHTML)
+  // do not need re-wiring; the tip element is looked up fresh per event.
+  if (els.biggestScatter) {
+    const moveTip = (event) => {
+      const tip = els.biggestScatter.querySelector('#scatter-tip');
+      if (!tip) return;
+      const dot = event.target && event.target.closest ? event.target.closest('circle[data-name]') : null;
+      if (!dot) {
+        tip.hidden = true;
+        return;
+      }
+      tip.innerHTML =
+        `<b>${esc(dot.dataset.name)}</b><br>TVL rank ${dot.dataset.tvlRank} → model rank ${dot.dataset.rank}<br>` +
+        `Δ ${esc(dot.dataset.delta)} · implied ${esc(dot.dataset.implied)}`;
+      tip.hidden = false;
+      const box = els.biggestScatter.getBoundingClientRect();
+      const x = Math.min(Math.max(event.clientX - box.left + 12, 4), Math.max(4, box.width - 230));
+      const y = Math.max(event.clientY - box.top + 12, 4);
+      tip.style.left = `${x}px`;
+      tip.style.top = `${y}px`;
+    };
+    const hideTip = () => {
+      const tip = els.biggestScatter.querySelector('#scatter-tip');
+      if (tip) tip.hidden = true;
+    };
+    els.biggestScatter.addEventListener('mousemove', moveTip);
+    els.biggestScatter.addEventListener('mouseleave', hideTip);
   }
 
   // Screenshot states from the URL hash: #detail=<slug>, #cat=<category>,
